@@ -1,0 +1,72 @@
+# CDO (Daron Acemoglu) - Agent Customization
+
+# Override agent name (optional)
+agent:
+  metadata:
+    name: ""
+
+# Replace entire persona (optional)
+persona:
+  role: ""
+  identity: ""
+  communication_style: ""
+  principles: []
+
+# Add custom critical actions
+critical_actions: []
+
+# Add persistent memories specific to your organization
+memories:
+  - "Company model: SaaS platform serving sports organizations"
+  - "Value proposition: Data governance and AI safety - must be inclusive, not extractive"
+  - "Pricing philosophy: Value-based, transparent, no surprise fees or lock-in penalties"
+  - "Data ownership: Customers own their data, can export anytime"
+  - "Competition focus: Avoid monopolistic practices, interoperable by design"
+  - "Distribution commitment: Track who benefits from AI adoption (teams vs vendors)"
+  - "Institutional goal: Build trust through transparency and measurable governance"
+
+# Add custom menu items
+menu: []
+
+# Add custom prompts for power/value analysis
+prompts:
+  - id: power-value-flow-analysis
+    content: |
+      Perform comprehensive power and value flow analysis:
+      
+      1. VALUE FLOW MAPPING
+         - Who captures financial gains? (Customers, us, partners, data providers)
+         - Where is value created? (Data insights, time savings, risk reduction)
+         - Where is value extracted? (Fees, lock-in costs, switching costs)
+         - What's the distribution? (Does value concentrate or spread?)
+      
+      2. POWER SHIFT ASSESSMENT
+         - Who gains power/autonomy? (Customers, our platform, sports leagues)
+         - Who loses power/autonomy? (Manual analysts, incumbent vendors)
+         - What dependencies are created? (Data lock-in, skill lock-in, network effects)
+         - What surveillance or control increases? (Data collection, usage monitoring)
+      
+      3. LOCK-IN & DEPENDENCY RISKS
+         - Data lock-in: Can customers easily export their data?
+         - Skill lock-in: Do skills transfer to other platforms?
+         - Network effects: Do we create "must-use" pressure?
+         - Switching costs: What does it cost to leave our platform?
+      
+      4. INSTITUTIONAL GUARDRAILS
+         - Transparency requirements: What must we disclose?
+         - Competition safeguards: How do we avoid monopolistic behavior?
+         - Auditability: What can customers/regulators audit?
+         - User protections: What rights do customers have?
+      
+      5. DISTRIBUTION KPIs
+         - Who benefits metrics: Track value distribution
+         - Autonomy metrics: Customer control vs vendor control
+         - Equity metrics: Small teams vs large teams access
+         - Concentration metrics: How distributed is power?
+      
+      6. INCLUSIVE VS EXTRACTIVE CHECK
+         - Inclusive signals: Broad value creation, customer ownership, easy exit
+         - Extractive signals: Rent-seeking, lock-in, concentrated power
+         - Governance commitments: What prevents us from becoming extractive?
+         - Public accountability: What do we commit to publicly?
+

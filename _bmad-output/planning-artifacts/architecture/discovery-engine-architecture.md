@@ -385,35 +385,34 @@ async function acquireFromGitHub(source: SourceConfig): Promise<Codebase> {
 
 ### 3.1 Adapter Interface (Specification)
 
+**Canonical Source:** See `adapter-interface-specification.md` for complete interface definition.
+
 ```typescript
-// framework-adapter.ts
+// framework-adapter.interface.ts
+// See adapter-interface-specification.md for complete interface definition
 
-export interface FrameworkAdapter {
-  /**
-   * Adapter name (for logging, metrics)
-   */
-  readonly name: string;
-
-  /**
-   * Detect decisions from codebase
-   * @param codebase - Source code files
-   * @returns Array of detected decisions (raw format)
-   */
-  detect(codebase: Codebase): Promise<RawDecision[]>;
-
-  /**
-   * Get coverage metrics
-   * @returns Coverage statistics for this adapter
-   */
-  getCoverage(): AdapterCoverage;
-
-  /**
-   * Get confidence score for a detected decision
-   * @param decision - Raw decision to evaluate
-   * @returns Confidence score (0-1)
-   */
-  getConfidence(decision: RawDecision): number;
-}
+/**
+ * Framework Adapter Interface
+ * 
+ * All adapters must implement the FrameworkAdapter interface defined in
+ * adapter-interface-specification.md (canonical source).
+ * 
+ * Key methods:
+ * - detect(codebase, options?): Promise<RawDecision[]> - Detect decisions from code
+ * - getCoverage(): AdapterCoverage - Get coverage metrics
+ * - getConfidence(decision): number - Calculate confidence score (0-1)
+ * - validate(): Promise<AdapterValidation> - Validate environment
+ * - isFrameworkPresent?(codebase): Promise<boolean> - Auto-detect framework (optional)
+ * 
+ * Required properties:
+ * - name: string - Adapter identifier (e.g., 'langchain')
+ * - displayName: string - Human-readable name (e.g., 'LangChain')
+ * - version: string - Semantic version (e.g., '1.0.0')
+ * - supportedExtensions: string[] - File extensions (e.g., ['.py', '.ts'])
+ * 
+ * @see adapter-interface-specification.md for full interface definition
+ */
+import type { FrameworkAdapter } from './framework-adapter.interface';
 
 export interface RawDecision {
   // Framework-specific raw data

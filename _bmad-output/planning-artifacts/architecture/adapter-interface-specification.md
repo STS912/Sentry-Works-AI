@@ -1,5 +1,13 @@
 # Discovery Adapter Interface Specification
 
+---
+**Document Type:** 🟢 CANONICAL SOURCE  
+**Domain:** Framework Adapter Interfaces & Types  
+**Authority:** This document is the source of truth for all adapter interfaces, type definitions, and implementation contracts.  
+**Last Updated:** 2026-01-07  
+**Hierarchy:** See `CANONICAL-SOURCE-HIERARCHY.md` for conflict resolution protocol  
+---
+
 **Date:** 2026-01-07  
 **Purpose:** Reference specification for implementing framework adapters  
 **Target Audience:** Backend engineers implementing discovery engine  

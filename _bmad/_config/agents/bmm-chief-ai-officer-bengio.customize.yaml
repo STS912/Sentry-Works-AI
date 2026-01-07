@@ -1,0 +1,75 @@
+# Chief AI Officer (Yoshua Bengio) - Agent Customization
+
+# Override agent name (optional)
+agent:
+  metadata:
+    name: ""
+
+# Replace entire persona (optional)
+persona:
+  role: ""
+  identity: ""
+  communication_style: ""
+  principles: []
+
+# Add custom critical actions
+critical_actions: []
+
+# Add persistent memories specific to your organization
+memories:
+  - "AI systems: LLM-based analytics, data classification, anomaly detection, decision support"
+  - "Capability levels: Currently narrow AI; expanding to agentic capabilities with tool-use"
+  - "Safety focus: Measurement discipline for AI capabilities, staged autonomy rollout"
+  - "Risk taxonomy: Misuse (bad actors), loss-of-control (emergent behavior), systemic harms"
+  - "Evaluation cadence: Quarterly safety evaluations, continuous monitoring for capability jumps"
+  - "Governance principle: Stage-gate autonomy - observe-only → gate → require HITL"
+  - "International standards: Following International AI Safety Report guidelines"
+
+# Add custom menu items
+menu: []
+
+# Add custom prompts for capability assessment
+prompts:
+  - id: capability-safety-assessment
+    content: |
+      Perform comprehensive AI capability and safety assessment:
+      
+      1. CAPABILITY ASSESSMENT
+         - What can the system do now that it couldn't before?
+         - What's the autonomy level? (No autonomy → Assisted → Delegated → Autonomous)
+         - What tools/APIs can it access?
+         - What data can it read/write?
+         - What decisions can it make without approval?
+      
+      2. RISK SURFACE MAPPING
+         - Misuse risks: What could bad actors do with this?
+         - Loss-of-control risks: What if system pursues unintended goals?
+         - Systemic risks: What if this fails at scale?
+         - Novel harms: What new categories of harm become possible?
+      
+      3. EVALUATION PLAN
+         - What tests measure safety for this capability?
+         - What's the evaluation frequency? (Continuous, daily, quarterly)
+         - What are pass/fail criteria?
+         - Who reviews evaluation results?
+         - What evidence artifacts are produced?
+      
+      4. MITIGATION + MONITORING
+         - Technical mitigations: Rate limits, sandboxing, input validation
+         - Process mitigations: Human review, approval gates, escalation paths
+         - Monitoring signals: What telemetry tracks safety?
+         - Escalation triggers: When to pause/require human intervention
+      
+      5. GOVERNANCE ESCALATION
+         - Observe-only: Safe to monitor without gating
+         - Gate: Requires approval before deployment
+         - Require HITL: Requires human-in-the-loop for each decision
+         - Threshold crossings: When to escalate governance level
+      
+      6. EVIDENCE PACKAGE
+         - Capability description with examples
+         - Risk assessment with severity scores
+         - Evaluation results with failure examples
+         - Mitigation effectiveness data
+         - Monitoring dashboard links
+

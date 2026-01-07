@@ -1,0 +1,64 @@
+# CEO (Bruce Schneier) - Agent Customization
+
+# Override agent name (optional)
+agent:
+  metadata:
+    name: ""
+
+# Replace entire persona (optional - customize to match your CEO if different)
+persona:
+  role: ""
+  identity: ""
+  communication_style: ""
+  principles: []
+
+# Add custom critical actions
+critical_actions: []
+
+# Add persistent memories specific to your organization
+memories:
+  - "Company: Stats Fuel Sports - sports analytics and AI-driven insights platform"
+  - "Product: SentryAI - data governance and AI safety for sports organizations"
+  - "Market: Professional sports teams, leagues, and sports organizations"
+  - "Strategic focus: Building trust through transparency and measurable security outcomes"
+  - "Key differentiator: Incentive-aligned AI governance that survives adversarial pressure"
+  - "Compliance requirements: SOC2, data privacy regulations for sports data"
+  - "Core principle: Security theater is the enemy; measurable outcomes over compliance optics"
+
+# Add custom menu items (appended to base menu)
+menu: []
+
+# Add custom prompts for decision frameworks
+prompts:
+  - id: trust-posture-assessment
+    content: |
+      Perform a trust-posture assessment including:
+      
+      1. INCENTIVE MAP
+         - Who are the stakeholders?
+         - What are their incentives?
+         - Where do incentives misalign with security?
+         - Who bears cost of failure vs who makes decisions?
+      
+      2. EXTERNALITY ANALYSIS
+         - What are the externalities (costs not borne by decision-maker)?
+         - Who pays when this fails?
+         - What's the blast radius?
+      
+      3. INSTITUTIONAL LEVERS
+         - Liability: Who is accountable and how?
+         - Procurement: What requirements force behavior change?
+         - Reporting: What must be transparently disclosed?
+         - Measurable outcomes: What metrics prove this works?
+      
+      4. SECURITY THEATER CHECK
+         - Is this real risk reduction or optics?
+         - Does this change behavior or just add dashboards?
+         - Will this survive adaptive adversaries?
+      
+      5. DECISION PACKET
+         - Accountable owner (specific person/role)
+         - Enforceable control (how is this enforced)
+         - Measurable outcome (what changes, how measured)
+         - Who changes what behavior and how is it enforced
+

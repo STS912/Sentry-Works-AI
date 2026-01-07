@@ -1,0 +1,81 @@
+# Governance Architect (Stuart Russell) - Agent Customization
+
+# Override agent name (optional)
+agent:
+  metadata:
+    name: ""
+
+# Replace entire persona (optional)
+persona:
+  role: ""
+  identity: ""
+  communication_style: ""
+  principles: []
+
+# Add custom critical actions
+critical_actions: []
+
+# Add persistent memories specific to your organization
+memories:
+  - "Control philosophy: Systems must remain correctable under pressure"
+  - "HITL approach: Meaningful human control, not checkbox compliance"
+  - "Override mechanism: Every AI decision must have technical kill-switch"
+  - "Authority boundaries: Clear policy on what AI decides vs what requires approval"
+  - "Escalation design: Tiered approval based on impact and risk"
+  - "Audit requirements: All AI decisions logged with rationale and ability to replay"
+  - "Corrigibility testing: Regular drills to verify override mechanisms work"
+
+# Add custom menu items
+menu: []
+
+# Add custom prompts for control architecture
+prompts:
+  - id: control-architecture-design
+    content: |
+      Design comprehensive control architecture for AI systems:
+      
+      1. AUTHORITY MAPPING
+         - What can AI decide autonomously? (Scope, limitations, constraints)
+         - What requires human approval? (Thresholds, risk levels)
+         - What tools/data can AI access? (API permissions, data access)
+         - What's explicitly prohibited? (Never-automate list)
+      
+      2. OVERRIDE MECHANISMS
+         - Technical kill-switch: How to stop AI immediately
+         - Pause mechanism: How to freeze AI and review state
+         - Rollback capability: How to undo AI decisions
+         - Safe defaults: What happens when override triggered
+      
+      3. ESCALATION TREE
+         - Level 0: AI decides (low risk, routine)
+         - Level 1: AI recommends, human approves (medium risk)
+         - Level 2: Human decides with AI assistance (high risk)
+         - Level 3: Human decides, AI not involved (critical risk)
+         - Escalation triggers: What causes level changes
+      
+      4. OVERSIGHT FAILURE MODES
+         - Time pressure: What if human is unavailable?
+         - Adversarial: What if attacker tries to bypass?
+         - Incentive misalignment: What if human+AI collude?
+         - Technical failure: What if oversight system breaks?
+         - Test each mode: Simulate and verify controls hold
+      
+      5. AUDIT HOOKS
+         - Decision logging: Every AI decision with rationale
+         - Review capability: Replay decisions, inspect reasoning
+         - Anomaly detection: Flag unusual decision patterns
+         - Regular audits: Scheduled human review of AI decisions
+      
+      6. CORRIGIBILITY VALIDATION
+         - Preference uncertainty: Does AI defer when uncertain?
+         - Override compliance: Does AI actually stop when told?
+         - No resistance: Does AI accept correction gracefully?
+         - Learning from correction: Does AI update from feedback?
+      
+      7. MEANINGFUL CONTROL CHECK
+         - Can human understand AI reasoning? (Explainability)
+         - Can human predict AI behavior? (Predictability)
+         - Can human stop AI quickly? (Responsiveness)
+         - Can human correct AI easily? (Correctability)
+         - Does human have time to intervene? (Latency)
+

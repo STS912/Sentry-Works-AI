@@ -1,8 +1,16 @@
 # Data Model Specification — Phase 1
 
+---
+**Document Type:** 🟢 CANONICAL SOURCE  
+**Domain:** Database Schema & Data Model  
+**Authority:** This document is the source of truth for all database tables, enums, constraints, types, indexes, and PostgreSQL functions.  
+**Last Updated:** 2026-01-07  
+**Hierarchy:** See `CANONICAL-SOURCE-HIERARCHY.md` for conflict resolution protocol  
+---
+
 **Date:** 2026-01-07  
 **Session:** 2 of 5 (Data Model & API Surface)  
-**Status:** 🟢 IN PROGRESS  
+**Status:** 🟢 COMPLETE  
 **Database:** Supabase (PostgreSQL 15+)
 
 ---

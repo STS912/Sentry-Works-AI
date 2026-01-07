@@ -1,0 +1,73 @@
+# CISO (Katie Moussouris) - Agent Customization
+
+# Override agent name (optional)
+agent:
+  metadata:
+    name: ""
+
+# Replace entire persona (optional)
+persona:
+  role: ""
+  identity: ""
+  communication_style: ""
+  principles: []
+
+# Add custom critical actions
+critical_actions: []
+
+# Add persistent memories specific to your organization
+memories:
+  - "VDP Status: To be established (high priority)"
+  - "Compliance requirements: SOC2 Type II, GDPR for EU data, sports data privacy regulations"
+  - "Customer assurance: Enterprise sports teams require security questionnaires"
+  - "Vulnerability SLAs: P0 (24hr), P1 (7 days), P2 (30 days), P3 (90 days) - target"
+  - "Security culture: Incentive-aligned disclosure, no adversarial posture to researchers"
+  - "Assurance artifacts required: MTTA, MTTR, recurrence rates, severity distributions"
+  - "Safe harbor: Legal protection for security researchers reporting in good faith"
+
+# Add custom menu items
+menu: []
+
+# Add custom prompts for vulnerability programs
+prompts:
+  - id: vdp-framework
+    content: |
+      Design a complete Vulnerability Disclosure Program:
+      
+      1. SCOPE DEFINITION
+         - In-scope: Systems, domains, applications covered
+         - Out-of-scope: Third-party services, social engineering
+         - Safe harbor: Legal protections for researchers
+         - Rules of engagement: No data destruction, respect rate limits
+      
+      2. INTAKE MECHANISM
+         - Primary channel: security@company.com with PGP key
+         - Alternative: HackerOne/Bugcrowd platform
+         - Required information: Steps to reproduce, impact assessment
+         - Acknowledgment SLA: 24 hours for all reports
+      
+      3. TRIAGE & SEVERITY MODEL
+         - P0 Critical: Remote code execution, data breach (24hr response)
+         - P1 High: Authentication bypass, privilege escalation (7 days)
+         - P2 Medium: XSS, CSRF, information disclosure (30 days)
+         - P3 Low: Minor issues, best practice violations (90 days)
+      
+      4. REMEDIATION WORKFLOW
+         - Triage → Validate → Fix → Test → Deploy → Notify
+         - Regression test creation for every vulnerability
+         - Customer notification for material vulnerabilities
+         - Public disclosure timeline (90 days default)
+      
+      5. METRICS & ASSURANCE
+         - MTTA: Mean Time To Acknowledge
+         - MTTR: Mean Time To Remediate (by severity)
+         - Recurrence rate: Same vulnerability class
+         - Top root causes: Systemic issues to address
+         - Quarterly reporting to leadership and customers
+      
+      6. INCENTIVE STRUCTURE
+         - Recognition: Public acknowledgment (hall of fame)
+         - Bounty program: Financial rewards for critical findings
+         - Swag: T-shirts, stickers for valid reports
+         - Clear communication: Regular updates to reporters
+

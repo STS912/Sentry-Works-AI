@@ -52,8 +52,8 @@ Sentry Phase 1 is a **read-only AI decision discovery platform** that maps decis
 │  ┌───────────────────────────────────────────────────────────────┐  │
 │  │                      PostgreSQL Database                       │  │
 │  │  ┌──────────────┐  ┌──────────────┐  ┌───────────────────┐   │  │
-│  │  │  decisions   │  │  discovery_  │  │  posture_cache    │   │  │
-│  │  │  (canonical) │  │  jobs        │  │  (optional Phase2)│   │  │
+│  │  │  decisions   │  │  discovery_  │  │  export_jobs      │   │  │
+│  │  │  (canonical) │  │  jobs        │  │                   │   │  │
 │  │  └──────────────┘  └──────────────┘  └───────────────────┘   │  │
 │  └───────────────────────────────────────────────────────────────┘  │
 │  ┌───────────────────────────────────────────────────────────────┐  │
@@ -210,18 +210,18 @@ Sentry Phase 1 is a **read-only AI decision discovery platform** that maps decis
 - **Timeout:** 60s
 - **Caching:** Pre-generate on demand, cache for 1 hour
 
-#### `posture-aggregate` (optional)
-- **Trigger:** Periodic or on-demand
-- **Flow:**
-  1. Aggregate high-risk decisions
-  2. Calculate governance gaps
-  3. Cache results in `posture_cache` table
-- **Purpose:** Speed up Decision Authority Graph queries
+#### `posture-aggregate` (Deferred to Phase 2)
+- **Purpose:** Pre-calculate and cache posture metrics for faster dashboard loading
+- **Rationale:** Phase 1 uses real-time aggregation via `get_posture_overview()` PostgreSQL function
+- **Phase 2 Enhancement:** Add caching layer if performance requires (target: posture queries < 500ms without cache)
+- **Note:** Not included in Phase 1 scope
 
-**REST API Endpoints:**
+**REST API Endpoints (Phase 1):**
 - `POST /functions/v1/discovery-orchestrate` - Start discovery
-- `GET /functions/v1/export-pdf/:jobId` - Generate PDF
-- `GET /functions/v1/posture-aggregate` - Get cached posture
+- `POST /functions/v1/export-pdf` - Generate PDF (async)
+
+**Phase 2 (Deferred):**
+- `GET /functions/v1/posture-aggregate` - Pre-calculate posture metrics
 
 **Direct PostgreSQL Access:**
 - Supabase Client queries `decisions` table directly
@@ -278,17 +278,15 @@ CREATE TABLE discovery_jobs (
 );
 ```
 
-#### `posture_cache` (optional, Phase 2)
-```sql
-CREATE TABLE posture_cache (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  metric TEXT NOT NULL, -- 'high_risk_count' | 'governance_gaps' | 'authority_breakdown'
-  value JSONB NOT NULL,
-  calculated_at TIMESTAMP NOT NULL DEFAULT NOW()
-);
-```
+#### Phase 2 Enhancements (Not in Phase 1)
 
-**Data Access Patterns:**
+**`posture_cache` table:**
+- Deferred to Phase 2
+- Purpose: Cache pre-calculated posture metrics if performance requires
+- Phase 1 uses real-time aggregation via `get_posture_overview()` PostgreSQL function
+- See `data-model-specification.md` for canonical Phase 1 schema (decisions, discovery_jobs, export_jobs)
+
+**Phase 1 Data Access Patterns:**
 - **Read-heavy:** 95% reads, 5% writes (discovery upserts)
 - **Query patterns:**
   - Filter by authority_level, risk_level, governance_state

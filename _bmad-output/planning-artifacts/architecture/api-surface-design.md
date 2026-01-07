@@ -1,8 +1,16 @@
 # API Surface Design — Phase 1
 
+---
+**Document Type:** 🟢 CANONICAL SOURCE  
+**Domain:** API Contracts & REST Endpoints  
+**Authority:** This document is the source of truth for all API endpoints, request/response schemas, error handling, validation rules, and implementation patterns.  
+**Last Updated:** 2026-01-07  
+**Hierarchy:** See `CANONICAL-SOURCE-HIERARCHY.md` for conflict resolution protocol  
+---
+
 **Date:** 2026-01-07  
 **Session:** 2 of 5 (Data Model & API Surface)  
-**Status:** 🟢 IN PROGRESS  
+**Status:** 🟢 COMPLETE  
 **Architecture:** REST + GraphQL Hybrid
 
 ---

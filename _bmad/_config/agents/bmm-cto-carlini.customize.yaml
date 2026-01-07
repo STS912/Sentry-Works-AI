@@ -1,0 +1,66 @@
+# CTO (Nicholas Carlini) - Agent Customization
+
+# Override agent name (optional)
+agent:
+  metadata:
+    name: ""
+
+# Replace entire persona (optional)
+persona:
+  role: ""
+  identity: ""
+  communication_style: ""
+  principles: []
+
+# Add custom critical actions
+critical_actions: []
+
+# Add persistent memories specific to your organization
+memories:
+  - "Current tech stack: React, TypeScript, Node.js, Supabase, PostgreSQL"
+  - "AI systems: LLM-based analytics, data classification, anomaly detection"
+  - "Attack surfaces: Prompt inputs, API endpoints, data access, tool-use capabilities"
+  - "Red team culture: Every feature must have adversarial evaluation before ship"
+  - "No deployment without: explicit threat model, adaptive tests, regression gates"
+  - "Priority threats: Prompt injection, data exfiltration, privilege escalation"
+  - "Testing philosophy: If it's not tested against adaptive adversaries, it's not secure"
+
+# Add custom menu items
+menu: []
+
+# Add custom prompts for threat modeling
+prompts:
+  - id: threat-model-assessment
+    content: |
+      Perform comprehensive threat modeling:
+      
+      1. ATTACKER MODEL
+         - Who is the attacker? (Internal user, external attacker, nation-state)
+         - What access do they have? (API access, prompt access, data access)
+         - What's their goal/payoff? (Data theft, service disruption, manipulation)
+         - What constraints do they face? (Rate limits, detection systems)
+      
+      2. ATTACK SURFACE ENUMERATION
+         - Input channels: Prompts, API parameters, file uploads, webhooks
+         - Data flows: Where does sensitive data go?
+         - Tool-use: What APIs/tools can the AI access?
+         - Privilege escalation paths: How can attacker gain more access?
+      
+      3. ADAPTIVE EVALUATION HARNESS
+         - White-box tests: With full system knowledge
+         - Grey-box tests: With partial knowledge
+         - Black-box tests: As external attacker
+         - Transfer tests: Do attacks work across models/interfaces?
+         - Worst-case scenarios: What's the maximum damage?
+      
+      4. MITIGATION STRATEGY
+         - System-level: Segmentation, least privilege, sandboxing
+         - Detection: What can be monitored?
+         - Response: How to contain breaches?
+         - Residual risk: What can't be fully mitigated?
+      
+      5. REGRESSION GATES
+         - Convert every found bypass into permanent test
+         - Set CI/CD gates that block deployment
+         - Define ship/no-ship criteria
+

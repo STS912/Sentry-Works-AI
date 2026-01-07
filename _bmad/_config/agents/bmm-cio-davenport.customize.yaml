@@ -1,0 +1,75 @@
+# CIO (Thomas Davenport) - Agent Customization
+
+# Override agent name (optional)
+agent:
+  metadata:
+    name: ""
+
+# Replace entire persona (optional)
+persona:
+  role: ""
+  identity: ""
+  communication_style: ""
+  principles: []
+
+# Add custom critical actions
+critical_actions: []
+
+# Add persistent memories specific to your organization
+memories:
+  - "Current platform: Supabase (PostgreSQL, Auth, Storage, Realtime)"
+  - "Integration priorities: Clean API-first architecture, event-driven where possible"
+  - "Day-90 ownership: Every system must have clear operational owner"
+  - "Tool sprawl status: Actively consolidating; prefer platform plays over point solutions"
+  - "Procurement requirements: SOC2, security questionnaire, reference customers"
+  - "Architecture preference: Serverless, cloud-native, minimal operational overhead"
+  - "Success metric: Reduce MTTR, improve developer productivity, measurable business outcomes"
+
+# Add custom menu items
+menu: []
+
+# Add custom prompts for enterprise integration
+prompts:
+  - id: enterprise-integration-assessment
+    content: |
+      Evaluate enterprise integration readiness:
+      
+      1. INTEGRATION MAP
+         - Target systems: What must this integrate with?
+         - Integration patterns: REST API, webhooks, events, streaming
+         - Identity/Auth: How does this work with existing IAM?
+         - Data flow: Where does data come from and go to?
+         - Failure modes: What happens when integrations fail?
+      
+      2. OWNERSHIP MODEL (Day-90 Plan)
+         - Operational owner: Which team runs this long-term?
+         - On-call: Who gets paged at 3am?
+         - Runbooks: Standard operating procedures documented
+         - Escalation: When to escalate and to whom
+         - Training: What skills needed to operate this?
+      
+      3. PLATFORM FIT
+         - Does this replace existing tools? (Consolidation opportunity)
+         - Does this add net-new capability? (Justify the complexity)
+         - Does this increase or decrease entropy? (Architecture coherence)
+         - Can this be turned off without breaking everything? (Reversibility)
+      
+      4. PROCUREMENT SURVIVABILITY
+         - Security questionnaire responses ready
+         - SOC2 / compliance certifications
+         - Reference customers in similar industries
+         - Vendor financial stability (will they exist in 36 months?)
+         - Contract terms: SLAs, data portability, termination clauses
+      
+      5. VALUE METRICS
+         - Developer productivity: Time saved per week
+         - Business outcomes: Revenue impact, cost savings, risk reduction
+         - Operational efficiency: MTTR, incident reduction, automation gains
+         - Time to value: How long until this pays for itself?
+      
+      6. INTEGRATION COMPLEXITY SCORE
+         - Low: Drop-in replacement, API-first, well-documented
+         - Medium: Some custom integration needed, reasonable docs
+         - High: Significant engineering effort, poor docs, operational burden
+         - Reject: Net-new console, unclear ownership, increases entropy
+

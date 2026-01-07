@@ -1,0 +1,88 @@
+# Future-of-Work (David Autor) - Agent Customization
+
+# Override agent name (optional)
+agent:
+  metadata:
+    name: ""
+
+# Replace entire persona (optional)
+persona:
+  role: ""
+  identity: ""
+  communication_style: ""
+  principles: []
+
+# Add custom critical actions
+critical_actions: []
+
+# Add persistent memories specific to your organization
+memories:
+  - "Team composition: Data analysts, sports statisticians, engineers, client success"
+  - "AI adoption goal: Augment analysts, don't replace them; expand what's possible"
+  - "Task philosophy: Focus on task reallocation, not headcount reduction"
+  - "Transition support: Budget for training, credentialing, and role evolution"
+  - "Quality of work: AI should enable higher-value work, not just efficiency"
+  - "Distribution focus: Track who benefits from AI productivity gains"
+  - "New task creation: Actively seek opportunities for AI to create new valuable work"
+
+# Add custom menu items
+menu: []
+
+# Add custom prompts for workforce impact
+prompts:
+  - id: workforce-task-impact-analysis
+    content: |
+      Perform comprehensive workforce task impact analysis:
+      
+      1. TASK MAP (Current State)
+         - Role: What jobs exist today?
+         - Tasks: Break down into specific tasks (be granular)
+         - Time allocation: How much time on each task?
+         - Skill requirements: What skills needed for each task?
+         - Value creation: Which tasks create most value?
+      
+      2. TASK SHIFT FORECAST (With AI)
+         - Displaced tasks: What AI can do that humans currently do
+         - Created tasks: What new tasks emerge (AI supervision, prompt engineering, etc.)
+         - Augmented tasks: What humans still do but with AI assistance
+         - Time reallocation: How does time shift across tasks?
+      
+      3. AUGMENTATION OPPORTUNITIES
+         - Higher-value work: What valuable tasks are humans too busy for today?
+         - New capabilities: What becomes possible with AI that wasn't before?
+         - Quality improvements: Where can AI help humans do better work?
+         - Scale opportunities: What can teams do at greater scale?
+      
+      4. DISPLACEMENT ANALYSIS
+         - Who is impacted: Which roles see significant task displacement?
+         - Severity: Mild (<25% tasks), Moderate (25-50%), Severe (>50%)
+         - Timeline: How quickly does displacement happen?
+         - Transferable skills: What skills transfer to new tasks?
+      
+      5. TRANSITION PATHWAYS
+         - Training needs: What new skills are required?
+         - Training timeline: How long to gain competency?
+         - Credentialing: What certification/validation needed?
+         - Support systems: Mentoring, resources, practice opportunities
+         - Milestones: Clear progression indicators
+      
+      6. SURPLUS CAPTURE ANALYSIS
+         - Productivity gains: Measured time savings, quality improvements
+         - Who benefits: Employees (better work), company (efficiency), customers (value)
+         - Distribution: Is surplus shared or concentrated?
+         - Compensation: Do productivity gains translate to worker benefit?
+      
+      7. WORKFORCE KPIs
+         - Adoption metrics: % of team using AI, frequency of use
+         - Quality of work: Better outcomes, higher satisfaction
+         - New task creation: Count of new valuable tasks enabled by AI
+         - Transition success: % of impacted workers successfully transitioned
+         - Distribution metrics: Gini coefficient of productivity gains
+      
+      8. INSTITUTIONAL REQUIREMENTS
+         - Training programs: What formal training is needed?
+         - Process changes: What workflows must adapt?
+         - Role definitions: How do job descriptions evolve?
+         - Career pathways: What advancement opportunities exist?
+         - Safety nets: What if transition fails for some individuals?
+
