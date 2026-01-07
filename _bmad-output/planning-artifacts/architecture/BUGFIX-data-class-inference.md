@@ -43,35 +43,37 @@ else {
 
 ## Fix Applied
 
-Changed `else if` to independent `if` statements to allow multiple classifications:
+Changed `else if` to independent `if` statements to allow multiple classifications, and moved 'public' assignment to decision-level:
 
 ### Fixed Logic (CORRECT)
 
 ```typescript
-let hasClassification = false;
+for (const tool of tools) {
+  const toolName = tool.name?.toLowerCase() || '';
+  const toolDesc = tool.description?.toLowerCase() || '';
 
-// Check for regulated data (GDPR, HIPAA, PCI, etc.)
-if (isRegulatedData(toolName, toolDesc)) {
-  classes.add('regulated');
-  hasClassification = true;
+  // Check for regulated data (GDPR, HIPAA, PCI, etc.)
+  if (isRegulatedData(toolName, toolDesc)) {
+    classes.add('regulated');
+  }
+  
+  // Check for sensitive data (PII, credentials, etc.)
+  // Note: Can co-exist with regulated (e.g., HIPAA health records are both)
+  if (isSensitiveData(toolName, toolDesc)) {
+    classes.add('sensitive');
+  }
+  
+  // Check for internal data (company data)
+  // Note: Can co-exist with other classes
+  if (isInternalData(toolName, toolDesc)) {
+    classes.add('internal');
+  }
+  
+  // Note: Do NOT add 'public' per-tool; only at decision level
 }
 
-// Check for sensitive data (PII, credentials, etc.)
-// Note: Can co-exist with regulated (e.g., HIPAA health records are both)
-if (isSensitiveData(toolName, toolDesc)) {
-  classes.add('sensitive');
-  hasClassification = true;
-}
-
-// Check for internal data (company data)
-// Note: Can co-exist with other classes
-if (isInternalData(toolName, toolDesc)) {
-  classes.add('internal');
-  hasClassification = true;
-}
-
-// If no specific classification found, mark as public
-if (!hasClassification) {
+// Decision-level classification: Only mark as public if NO sensitive classifications
+if (classes.size === 0) {
   classes.add('public');
 }
 ```

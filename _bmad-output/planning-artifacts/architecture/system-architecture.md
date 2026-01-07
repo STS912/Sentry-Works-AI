@@ -251,9 +251,9 @@ CREATE TABLE decisions (
   governance_state TEXT NOT NULL DEFAULT 'unknown' CHECK (governance_state IN ('defined', 'missing', 'unknown')),
   risk_level TEXT NOT NULL DEFAULT 'medium' CHECK (risk_level IN ('low', 'medium', 'high', 'critical')),
   status TEXT NOT NULL DEFAULT 'production' CHECK (status IN ('pilot', 'production', 'deprecated')),
-  last_reviewed_at TIMESTAMP,
-  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+  last_reviewed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE INDEX idx_decisions_workflow ON decisions(workflow);

@@ -167,7 +167,8 @@ if (riskLevels.length > 0) {
   query = query.in('risk_level', riskLevels);
 }
 if (params.status) {
-  query = query.eq('status', params.status);
+  const statuses = params.status.split(',').map(s => s.trim());
+  query = query.in('status', statuses);
 }
 
 // Apply sorting

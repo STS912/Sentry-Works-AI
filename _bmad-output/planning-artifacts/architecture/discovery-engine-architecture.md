@@ -1166,35 +1166,27 @@ export async function inferDataClasses(raw: RawDecision): Promise<DataClass[]> {
     const toolName = tool.name?.toLowerCase() || '';
     const toolDesc = tool.description?.toLowerCase() || '';
 
-    let hasClassification = false;
-
     // Check for regulated data (GDPR, HIPAA, PCI, etc.)
     if (isRegulatedData(toolName, toolDesc)) {
       classes.add('regulated');
-      hasClassification = true;
     }
     
     // Check for sensitive data (PII, credentials, etc.)
     // Note: Can co-exist with regulated (e.g., HIPAA health records are both)
     if (isSensitiveData(toolName, toolDesc)) {
       classes.add('sensitive');
-      hasClassification = true;
     }
     
     // Check for internal data (company data)
     // Note: Can co-exist with other classes
     if (isInternalData(toolName, toolDesc)) {
       classes.add('internal');
-      hasClassification = true;
     }
     
-    // If no specific classification found, mark as public
-    if (!hasClassification) {
-      classes.add('public');
-    }
+    // Note: Do NOT add 'public' per-tool; only at decision level
   }
 
-  // If no tools, assume public
+  // Decision-level classification: Only mark as public if NO sensitive classifications
   if (classes.size === 0) {
     classes.add('public');
   }
