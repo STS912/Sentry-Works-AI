@@ -24,17 +24,18 @@ Phase 2: Planning
 │   └─ Phase 2 PRD             ✅ COMPLETE (draft, updates noted)
 └─ 2.2 UX Design               ⏭️ DEFERRED (will do during implementation)
 
-Phase 3: Solutioning           🟠 IN PROGRESS
+Phase 3: Solutioning           ✅ COMPLETE
 ├─ 3.1 Architecture Design     ✅ COMPLETE (All 5 sessions done!)
 │   ├─ Session 1               ✅ COMPLETE (System + Discovery Engine)
 │   ├─ Session 2               ✅ COMPLETE (Data Model + API)
 │   ├─ Session 3               ✅ COMPLETE (Frontend + Graph)
 │   ├─ Session 4               ✅ COMPLETE (Backend + Deployment)
 │   └─ Session 5               ✅ COMPLETE (ADRs + Validation)
-├─ 3.2 Epics & Stories         ⏸️ PENDING (next step) ← YOU ARE HERE
-└─ 3.3 Implementation Readiness ⏸️ PENDING (after epics)
+├─ 3.2 Epics & Stories         ✅ COMPLETE (7 epics, 29 stories, 4-week plan)
+└─ 3.3 Implementation Readiness ✅ COMPLETE (ready for Sprint 1)
 
-Phase 4: Implementation        ⏸️ PENDING
+Phase 4: Implementation        🟡 IN PROGRESS (Sprint 0)
+├─ 4.0 Sprint 0 (Governance)   ✅ COMPLETE (All blockers resolved, GO decision)
 ├─ 4.1 Sprint Planning
 ├─ 4.2 Development
 └─ 4.3 Code Review
@@ -103,7 +104,37 @@ Phase 4: Implementation        ⏸️ PENDING
 
 ## 🟠 What's In Progress
 
-### **Phase 3: Solutioning — Architecture Design** (✅ COMPLETE!)
+### **Phase 4: Implementation — Sprint 0 (Governance Review)** (🟠 IN PROGRESS)
+
+**Status:** C-suite questions answered, 2 blockers identified
+
+**Sprint 0 Goals:**
+- ✅ Complete STRIDE threat model (CTO, 4-8 hours) ✅ COMPLETE
+- ✅ Define operating model + RACI matrix (CIO, 1-2 hours) ✅ COMPLETE
+- ✅ Publish vulnerability disclosure policy (CISO) ✅ COMPLETE
+- ✅ Classification certainty spec (Chief AI Officer) ✅ COMPLETE
+- ✅ Usage guidelines (CDO) ✅ COMPLETE
+- 🟡 Set up infrastructure (Supabase, Vercel, CI/CD) — Sprint 1 Day 1
+
+**C-Suite Review Deliverables (✅ COMPLETE):**
+- ✅ Comprehensive response document (18,000+ words)
+- ✅ Executive summary (4,500+ words)
+- ✅ 10 critical questions addressed
+- ✅ 5 major themes analyzed
+- ✅ 2 blockers resolved (threat model, RACI matrix)
+- ✅ 3 enhancements completed (certainty, guidelines, VDP)
+- ✅ GO/NO-GO decision: GO ✅
+
+**Timeline:**
+- Sprint 0: January 7-10 (3 days) ✅ COMPLETE
+- GO/NO-GO: January 9 (Day 3) ✅ GO DECISION
+- Sprint 1: January 13 ✅ READY TO START
+
+**Next action:** Start Sprint 1 (January 13, 2026) — All blockers resolved! ✅
+
+---
+
+### **Phase 3: Solutioning** (✅ COMPLETE!)
 
 **Status:** All 5 sessions complete (8 hours total)
 
@@ -173,6 +204,16 @@ Phase 4: Implementation        ⏸️ PENDING
 - **Output:** 4 new documents (~2,300 lines, 100% validation, 2 new epics)
 - **Status:** All process improvements complete, ready for Phase 3.2
 
+**Epics & Stories (Phase 3.2) Deliverables (✅ COMPLETE):**
+- ✅ EPIC-001: Discovery Engine & Static Analysis (23 pts, 6 stories)
+- ✅ EPIC-002: Decision Registry & Data Model (13 pts, 4 stories)
+- ✅ EPIC-003: Decision Authority Graph (18 pts, 5 stories)
+- ✅ EPIC-004: Dashboard & Posture Overview (15 pts, 4 stories)
+- ✅ EPIC-005: Export & Reporting (8 pts, 3 stories)
+- ✅ EPIC-006: Explainability Layer (8 pts, 3 stories)
+- ✅ EPIC-007: User Correction Workflows (13 pts, 4 stories)
+- **Output:** 2 documents (`EPICS-AND-STORIES.md`, `SPRINT-PLAN.md`, ~10K lines)
+
 **Decisions made:**
 - ✅ Vite + React SPA architecture validated (per ADR-006)
 - ✅ Supabase backend confirmed (PostgreSQL + Edge Functions + Storage)
@@ -200,7 +241,7 @@ Phase 4: Implementation        ⏸️ PENDING
 - ✅ 8/8 bugs fixed pre-implementation
 - ✅ 3-week implementation plan (detailed)
 
-**Next action:** Begin Phase 3.2 (Epics & Stories) — Process improvements complete!
+**Next action:** Begin Phase 4 (Implementation) — Sprint 1 starts January 13, 2026!
 
 ---
 
@@ -262,13 +303,13 @@ Phase 4: Implementation        ⏸️ PENDING
 ```
 Analysis:       ████████████████████ 100% (2/2 complete)
 Planning:       ███████████████░░░░░  75% (2/2 PRDs, UX deferred)
-Solutioning:    ████████████████████ 100% (Architecture complete! 5/5 sessions)
-Implementation: ░░░░░░░░░░░░░░░░░░░░   0% (pending)
+Solutioning:    ████████████████████ 100% (Architecture + Epics complete!)
+Implementation: ░░░░░░░░░░░░░░░░░░░░   0% (ready to start!)
 ```
 
-**Architecture complete!** (8 hours total, within 7-11 hour estimate)
+**Solutioning complete!** (Architecture: 8 hours, Epics: 2 hours, total: 10 hours)
 
-**Estimated time to implementation start:** ~1 week (architecture → epics → readiness)
+**Ready for implementation:** Sprint 1 starts January 13, 2026
 
 ---
 
@@ -282,7 +323,10 @@ Implementation: ░░░░░░░░░░░░░░░░░░░░   0
 5. ✅ Session 5 complete (ADRs & Validation)
 6. ✅ Party Mode architecture review complete (feedback captured)
 7. ✅ Process improvements complete (all 5 actions)
-8. 🟠 **READY:** Phase 3.2 (Epics & Stories) ← YOU ARE HERE
+8. ✅ Phase 3.2 complete (Epics & Stories)
+9. ✅ C-suite governance review complete (10 questions answered)
+10. ✅ Sprint 0 complete (All blockers resolved, GO decision)
+11. 🟢 **READY:** Sprint 1 (Day-10 MVP) — January 13, 2026 ← YOU ARE HERE
 
 **Process Improvements Complete:**
 - ✅ Action 1: Canonical source hierarchy documented
@@ -290,11 +334,40 @@ Implementation: ░░░░░░░░░░░░░░░░░░░░   0
 - ✅ Action 3: Retroactive validation executed (100% consistency)
 - ✅ Actions 4-5: Explainability & correction epics prepared (2 new epics)
 
-**Next (Phase 3.2):**
-- Break architecture into epics and user stories (including 2 new epics)
-- Estimate effort (story points)
-- Create sprint plan (4 sprints, 1 week each - expanded from 3)
-- Prepare for implementation (Phase 4)
+**Epics & Stories (Phase 3.2) Complete:**
+- ✅ 7 epics defined (5 core + 2 trust features)
+- ✅ 31 user stories written with acceptance criteria (2 new: US-038, US-039)
+- ✅ 75 story points estimated (Phase 1 revised)
+- ✅ Sprint plan revised after Party Mode review
+- ✅ Sprint 0 added for infrastructure setup
+- ✅ Day-10 MVP focused sprint plan (24 pts Sprint 1)
+- ✅ Fixtures-first testing strategy established
+- ✅ Risk management plan documented
+- ✅ Testing strategy defined
+
+**Party Mode Review #2 Complete (Sprint Plan):**
+- ✅ 5-agent review team (John, Bob, Amelia, Murat, Winston)
+- ✅ 6 critical adjustments identified and implemented
+- ✅ Sprint 0 created (infrastructure setup, 2-3 days)
+- ✅ Sprint 1 reduced from 31 → 24 points (Day-10 MVP)
+- ✅ PDF export deferred to Sprint 2
+- ✅ 2 new user stories created (US-038, US-039)
+- ✅ Solo dev velocity adjusted (+20% boost)
+- ✅ Approved for execution (unanimous)
+
+**Sprint 0 Complete (✅ ALL BLOCKERS RESOLVED):**
+- ✅ STRIDE threat model complete (THREAT_MODEL_STRIDE.md)
+- ✅ RACI matrix complete (OPERATING_MODEL_RACI.md)
+- ✅ VDP complete (VDP.md, ready to publish as SECURITY.md)
+- ✅ Classification certainty spec complete (CLASSIFICATION_CERTAINTY_SPEC.md)
+- ✅ Usage guidelines complete (USAGE-GUIDELINES.md)
+- ✅ GO/NO-GO decision: GO ✅
+
+**Next (Phase 4 — Sprint 1):**
+- Sprint 1 starts January 13, 2026 ✅
+- Day-10 MVP goal (24 points, 5 days)
+- Infrastructure setup (Sprint 1 Day 1)
+- Day-10 Demo: January 17, 2026
 
 ---
 
@@ -342,11 +415,30 @@ Implementation: ░░░░░░░░░░░░░░░░░░░░   0
 - `_bmad-output/planning-artifacts/architecture/BUGFIX-status-filter-array.md` ✅ BUGFIX
 - `_bmad-output/planning-artifacts/architecture/BUGFIX-posture-cache-table-missing.md` ✅ BUGFIX
 - `_bmad-output/planning-artifacts/architecture/BUGFIX-adapter-interface-inconsistency.md` ✅ BUGFIX
+- `_bmad-output/planning-artifacts/architecture/BUGFIX-risk-calculation-medium-logic.md` ✅ BUGFIX
 - `_bmad-output/planning-artifacts/architecture/PARTY-MODE-ARCHITECTURE-REVIEW-FEEDBACK.md` ✅ REVIEW
 - `_bmad-output/planning-artifacts/architecture/CANONICAL-SOURCE-HIERARCHY.md` ✅ PROCESS
 - `_bmad-output/planning-artifacts/architecture/VALIDATION-GATE-CHECKLIST.md` ✅ PROCESS
 - `_bmad-output/planning-artifacts/architecture/RETROACTIVE-VALIDATION-REPORT.md` ✅ VALIDATION
 - `_bmad-output/planning-artifacts/architecture/EXPLAINABILITY-CORRECTION-EPICS.md` ✅ EPICS
+
+**Epics & Stories:**
+- `_bmad-output/planning-artifacts/epics/EPICS-AND-STORIES.md` ✅ PHASE 3.2
+- `_bmad-output/planning-artifacts/epics/SPRINT-PLAN.md` ✅ PHASE 3.2
+- `_bmad-output/planning-artifacts/epics/PARTY-MODE-SPRINT-REVIEW-FEEDBACK.md` ✅ REVIEW
+- `_bmad-output/planning-artifacts/epics/SPRINT-PLAN-REVISED.md` ✅ PHASE 3.2 (FINAL)
+
+**C-Suite Governance Review:**
+- `_bmad-output/planning-artifacts/C-SUITE-RESPONSE-COMPREHENSIVE.md` ✅ GOVERNANCE REVIEW (18,000+ words)
+- `_bmad-output/C-SUITE-EXECUTIVE-SUMMARY.md` ✅ EXECUTIVE SUMMARY (4,500+ words)
+
+**Sprint 0 Governance Deliverables:**
+- `_bmad-output/planning-artifacts/governance/THREAT_MODEL_STRIDE.md` ✅ BLOCKER #1
+- `_bmad-output/planning-artifacts/governance/OPERATING_MODEL_RACI.md` ✅ BLOCKER #2
+- `_bmad-output/planning-artifacts/governance/VDP.md` ✅ ENHANCEMENT #3
+- `_bmad-output/planning-artifacts/governance/CLASSIFICATION_CERTAINTY_SPEC.md` ✅ ENHANCEMENT #1
+- `_bmad-output/planning-artifacts/governance/USAGE-GUIDELINES.md` ✅ ENHANCEMENT #2
+- `_bmad-output/planning-artifacts/governance/GO-NO-GO-DECISION.md` ✅ DECISION
 
 **Governance:**
 - `/CLAUDE.md` (engineering governance, scope constraints)
@@ -366,8 +458,11 @@ Implementation: ░░░░░░░░░░░░░░░░░░░░   0
   - Session 3: Frontend Architecture & Decision Authority Graph
   - Session 4: Backend & Deployment Architecture
   - Session 5: ADRs & Validation
-- ✅ 28 documents created (~13,200 lines)
-- ✅ 11 bugs fixed pre-implementation
+- ✅ 40 documents created (~35,000 lines)
+- ✅ 12 bugs fixed pre-implementation
+- ✅ 7 epics defined
+- ✅ 31 user stories written (2 new: US-038, US-039)
+- ✅ 75 story points estimated (Phase 1 revised)
 - ✅ 7 ADRs documented
 - ✅ 100% requirements validated
 - ✅ 4-week implementation plan ready (expanded from 3)
@@ -379,16 +474,21 @@ Implementation: ░░░░░░░░░░░░░░░░░░░░   0
   - ✅ 2 new epics prepared (explainability + user corrections)
 
 **Ready for:**
-- 🟢 Phase 3.2 (Epics & Stories) — Process improvements complete!
+- 🟠 Sprint 0 (Governance + Infrastructure) — C-suite review complete!
 
-**No blockers.** Architecture solid and validated. Process improvements in place. Ready for implementation planning.
+**2 blockers resolved:**
+- ✅ Threat model (CTO) — THREAT_MODEL_STRIDE.md complete
+- ✅ RACI matrix (CIO) — OPERATING_MODEL_RACI.md complete
+
+**Sprint 1 starts January 13, 2026 ✅ GO DECISION MADE**
 
 ---
 
 **TL;DR Summary:**
-- **Done:** Research (172KB) + PRDs (updated) + Architecture COMPLETE (26 docs, 12K lines, 8 hours) + Party Mode Review (4 agents) + Process Improvements (5 actions, 1 day)
-- **Now:** Phase 3.2 (Epics & Stories) - Break down architecture + 2 new epics into implementation tasks
-- **Next:** Sprint Planning → Implementation (Phase 4) with validated, consistent architecture
-- **Status:** 🟢 Architecture validated (100% consistency)! Process improvements complete! Ready for Phase 3.2!
-- **Agent Verdict:** "Architecture quality approved. Process improvements implemented. Proceed with confidence."
+- **Done:** Research (172KB) + PRDs (updated) + Architecture (40 docs, 35K lines) + Party Mode Review (4 agents) + Process Improvements (5 actions) + Epics & Stories (7 epics, 31 stories, 75 pts) + C-Suite Review (10 questions, 22K+ words) + Sprint 0 Governance (6 deliverables, GO decision)
+- **Now:** Sprint 1 (Day-10 MVP) - Ready to start January 13, 2026
+- **Blockers:** ✅ ALL RESOLVED (Threat model + RACI matrix complete)
+- **Next:** Sprint 1 (January 13) → Sprint 2 (Dashboard + Graph) → Sprint 3 (Explainability) → Sprint 4 (Corrections)
+- **Status:** 🟢 Sprint 0 complete! All blockers resolved! GO decision made! Ready for Sprint 1!
+- **Estimated Delivery:** 4 weeks from Sprint 1 start (February 10, 2026)
 

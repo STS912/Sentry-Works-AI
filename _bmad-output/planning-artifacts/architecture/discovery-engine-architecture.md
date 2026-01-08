@@ -1263,18 +1263,10 @@ export function calculateRiskLevel(attributes: {
     return 'high';
   }
 
-  // Medium: Automated + internal data
+  // Medium: Automated + internal data OR automated + missing governance
   if (
     authority_level === 'automated' &&
-    data_classes.includes('internal')
-  ) {
-    return 'medium';
-  }
-
-  // Medium: Automated + missing governance
-  if (
-    authority_level === 'automated' &&
-    governance_state === 'missing'
+    (data_classes.includes('internal') || governance_state === 'missing')
   ) {
     return 'medium';
   }
